@@ -1,4 +1,11 @@
 .venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.py[cod]
 scripts/proxy
 scripts/rcssserver
 logs/
@@ -15,7 +22,9 @@ src/decision_makers/original_play_on_decision_maker.py
 gibbs/replays/
 gibbs/index.html
 gibbs/play.html
+gibbs/scripts/player.js.orig
 
 src/student/*.py
 !src/student/agent.py
 !src/student/interface.py
+/src/student/report.txt

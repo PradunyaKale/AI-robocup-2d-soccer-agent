@@ -1285,7 +1285,7 @@ def cmd_doctor(a, rest):
     print("\npython")
     ok &= _check("python 3.11", sys.version_info[:2] == (3, 11),
                  f"{sys.executable}  {sys.version.split()[0]}",
-                 "conda env create -f environment.yml && conda activate a3")
+                 "conda create -n ai-a3 python=3.11 && conda activate ai-a3")
 
     import platform
 
@@ -1324,7 +1324,7 @@ def cmd_doctor(a, rest):
             ok &= _check("import " + mod, True)
         except ImportError as e:
             ok &= _check("import " + mod, False, str(e),
-                         "conda env create -f environment.yml && conda activate a3")
+                         "python -m pip install -r requirements.txt")
 
     print("\ngenerated protobuf")
     for f in ("service_pb2.py", "service_pb2_grpc.py"):
